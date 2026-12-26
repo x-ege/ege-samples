@@ -27,11 +27,16 @@
  *      更多函数查阅文档: https://xege.org/manual/api/draw/index.htm
  */
 
-// 设置目标平台最低为 Windows Vista，以便能使用 SetProcessDPIAware() 函数
-#define WINVER       0X0600
+// Windows 独有的进程 DPI 设置；macOS/Linux 使用原生后端自身的设置。
+#if defined(_WIN32)
+#ifndef WINVER
+#define WINVER 0x0600
+#endif
+#ifndef _WIN32_WINNT
 #define _WIN32_WINNT 0x0600
-
+#endif
 #include <windows.h>
+#endif
 #include <graphics.h>
 #include <stdio.h>
 #include <math.h>
@@ -41,7 +46,9 @@ color_t linearInterp(color_t rgb0, color_t rgb1, float t);                      
 
 int main()
 {
+#if defined(_WIN32)
     SetProcessDPIAware();
+#endif
     // 初始化图形环境
 	int winWidth = 800, winHeight = winWidth / 2;
     initgraph(winWidth, winHeight, 0);
