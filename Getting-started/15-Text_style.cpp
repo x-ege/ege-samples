@@ -54,13 +54,16 @@ int main()
     setcolor(WHITE);
     xyprintf(16, 0, "This's a text.");
 
+    // EGE 字重范围 100–900，700 表示加粗；不要依赖 Windows 的 FW_BOLD 宏。
+    const int boldWeight = 700;
+
     // ------------------- 使用加粗、下划线、斜体字体样式 ----------------------
     // 在初始字体属性的基础上修改
     LOGFONT font;
     font = baseFont;
     font.lfItalic    = TRUE;        // 斜体
     font.lfUnderline = TRUE;        // 下划线
-    font.lfWeight    = FW_BOLD;     // 加粗
+    font.lfWeight    = boldWeight;     // 加粗
     setfont(&font);
 
     // 设置文本颜色并输出
@@ -97,7 +100,7 @@ int main()
     // 设置为初始字体属性
     font = baseFont;
     font.lfEscapement = 900;                // 文本倾斜角度 90.0°
-    font.lfWeight     = FW_BOLD;            // 加粗
+    font.lfWeight     = boldWeight;            // 加粗
     setfont(&font);
     settextjustify(LEFT_TEXT, TOP_TEXT);    // 左对齐，顶部对齐
     setcolor(EGERGB(152, 195, 121));
@@ -108,7 +111,7 @@ int main()
     // 设置为初始字体属性
     font = baseFont;
     font.lfEscapement = 450;                // 文本倾斜角度 45.0°
-    font.lfWeight     = FW_BOLD;            // 加粗
+    font.lfWeight     = boldWeight;            // 加粗
     setfont(&font);
     settextjustify(LEFT_TEXT, TOP_TEXT);    // 左对齐，顶部对齐
     setcolor(EGERGB(203, 154, 102));
